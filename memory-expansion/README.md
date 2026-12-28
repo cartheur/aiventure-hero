@@ -28,8 +28,9 @@ Plan one 6264 each in **U104, U105, U106 and U107**, for **32 KB of expansion
 RAM**, while reserving U103 for the owner's ET-18-4 Utility ROM. U102 remains
 empty until a compatible 6116 is available and its use is confirmed. The owner
 will search for a 6116 for U102; a suitable chip would add 2 KB of physical
-RAM. This is
-the intended final population, not an instruction to install all chips at
+RAM. The Hitachi **HM6116LP-2** is a candidate; its availability and the
+physical part have not been verified. This is the intended final population,
+not an instruction to install all chips at
 once: begin with U104 and qualify each socket as described below, particularly
 U107. The planned 32 KB excludes the robot's existing RAM.
 
@@ -38,12 +39,35 @@ raising planned expansion RAM to 40 KB. Do not populate U103 with both devices.
 The remaining stocked 6264s are spares; their count depends on the final U103
 choice and physical verification.
 
+## RAM datasheet comparison
+
+| Specification | Hitachi HM6116LP-2 | Alliance AS6C6264-55PCN |
+| --- | --- | --- |
+| Capacity | 2 KB (2,048 x 8) | 8 KB (8,192 x 8) |
+| Package | 24-pin, 600-mil DIP | 28-pin, 600-mil DIP |
+| Operating supply | 4.5–5.5 V | 2.7–5.5 V |
+| Maximum address access time | 120 ns | 55 ns |
+| Minimum data-retention voltage | 2.0 V | 1.5 V |
+| Planned socket | U102 | U104–U107 |
+
+The retention voltages apply only under the datasheets' specified deselection
+and input-level conditions; they do not prove sleep retention in the robot.
+Check actual standby voltage and control signals and test sleep and wake.
+The access times alone do not prove timing margins on the installed board.
+Sources: [Hitachi HM6116 datasheet](../docs/datasheets/HM6116P-2.PDF) and
+[Alliance AS6C6264 datasheet](../docs/datasheets/Alliance_Memory_64K_AS6C6264v2.0July2017.pdf).
+
 ## Socket map and jumper settings
 
 The ranges below are from Figure 4 of the Heathkit manual; the chip capacity
 is 8 KB. Jumper columns follow Figures 2 and 3. Column 2 selects the supply:
 **B** is main Vcc; **A** is the standby supply Vsb. Set jumpers with power
 off. Confirm board markings, orientation and existing devices before fitting.
+
+All six **memory-device sockets U102–U107 are 28-pin DIP sockets**. A 24-pin
+device such as the 6116 occupies socket holes **3 through 26**, as specified
+on printed page 12 of the manual; use the illustration to confirm orientation.
+This refers to the memory sockets, not the board's CPU or other IC sockets.
 
 | Socket | Address range | 6264 assessment | Column 1 | Column 2 | Column 3 | Column 4 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -85,9 +109,21 @@ cross-reference does not identify this particular device.
 Record any additional markings or manufacturer logo, and check the socket
 orientation against the programmer's diagram. Do not select a 2732 profile
 based on the cross-reference alone. Preserve any label covering an EPROM
-window. Save two separate reads and compare them; a 2532 binary should be
-4,096 bytes. Matching reads establish consistency, not absolute correctness.
-No read or dump has yet been recorded.
+window.
+
+Two independently captured 4,096-byte reads were compared and matched
+byte-for-byte. The owner subsequently removed the duplicate binary and its
+log. The retained image is [utility-rom.bin](utility-rom.bin), with its
+[Prog-Express log](utility-rom.txt). The logs recorded the BX32P Barlino II
+using the Motorola MCM2532 read-only profile and a successful nominal-voltage
+verification for each read. The retained image's SHA-256 is:
+
+`7cc522e6784c940d053b4690e1dc5d64fc3d98d853dd412eeef3b0b721ad2795`
+
+The initial bytes contain references to $201B, $2900 and $2A60, matching the
+Utility ROM routine addresses documented in the Heathkit manual. This is
+supporting evidence, not proof of authenticity or correct operation. Matching
+reads establish consistency, not absolute correctness or chip manufacturer.
 
 Source: [Heathkit parts cross-reference](https://tubularelectronics.com/Heath_Manual_Collection/Heath_Manuals_O-RX/Parts%20Cross%20Reference/heath%20parts%20crossreference.html).
 See also the [Barlino II device list](https://www.batronix.com/pdf/BX32PBarlino-II-DeviceList.pdf#page=183).
