@@ -63,6 +63,35 @@ The ET-18-4 Utility ROM must occupy U103 when installed, so a RAM chip cannot
 occupy that socket at the same time. Other existing ROMs and the robot's
 actual configuration must also be inventoried before allocating sockets.
 
+### Owner's Utility ROM
+
+The owner has a Utility ROM supplied by a hobbyist. The reported markings are
+**`M2532E/08876`**, with **`SINGAPORE`** on the next line. The owner prefers
+not to use the Batronix Prog-Express auto-identify feature when reading it.
+The programmer is a **BX32P Barlino II**; Prog-Express offers read-only
+MCM2532 and TMS2532 profiles. Batronix's June 2024 Barlino II device list
+includes the 24-pin MCM2532 without an adapter. MCM2532 read-only is the
+candidate for a first read, though the chip's exact identity and the
+profile's applied voltages have not been independently confirmed.
+
+The marking suggests a **2532-family EPROM**, consistent with the ET-18-6
+manual's Utility ROM jumper settings, which match its 2532 settings. This is
+provisional: the exact manufacturer and device profile have not been
+confirmed. A Heathkit parts cross-reference lists original part 444-221-1 as a
+2732, while the ET-18-6 manual specifies different settings for a 2732 and
+the Utility ROM. The hobbyist-supplied chip may also be a replacement, so that
+cross-reference does not identify this particular device.
+
+Record any additional markings or manufacturer logo, and check the socket
+orientation against the programmer's diagram. Do not select a 2732 profile
+based on the cross-reference alone. Preserve any label covering an EPROM
+window. Save two separate reads and compare them; a 2532 binary should be
+4,096 bytes. Matching reads establish consistency, not absolute correctness.
+No read or dump has yet been recorded.
+
+Source: [Heathkit parts cross-reference](https://tubularelectronics.com/Heath_Manual_Collection/Heath_Manuals_O-RX/Parts%20Cross%20Reference/heath%20parts%20crossreference.html).
+See also the [Barlino II device list](https://www.batronix.com/pdf/BX32PBarlino-II-DeviceList.pdf#page=183).
+
 ### U107 discrepancy
 
 The manual's installation paragraph on printed page 10 names U103–U106 for
